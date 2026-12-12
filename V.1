@@ -1,0 +1,86 @@
+using System;
+
+public class Program
+{
+    static void Main (string [] args)
+    {
+
+        Console.WriteLine("Quel est ton nom ?");
+        string name = Console.ReadLine();
+
+        Random aleatoire = new Random();
+        int number = 0;
+
+        Console.WriteLine($"Bonjour, {name} !\nBienvenue dans mon jeu. Ici, tu vas devoir deviner un nombre aléatoire en 7 essaie.\nChoisis d'abbord ton niveau.");
+
+        Console.WriteLine("Très facile : de 1 à 10 --> tape 1 \nFacile : de 1 à 50 --> tape 2 \nNormal : de 1 à 100 --> tape 3 \nDifficile : de 1 à 500 --> tape 4 \nExtreme : de 1 à 750 --> tape 5 \nES TU FOU ?? : de 1 à 1000 --> tape 6");
+
+        string level = Console.ReadLine();
+
+        switch (level)
+        {
+            case "1":
+                Console.WriteLine("Tu as choisi le niveau Très facile. \nPff... tu aurais pu faire un effort.");
+                number = aleatoire.Next(1, 11);
+                break;
+            case "2":
+                Console.WriteLine("Tu as chosi le niveau Facile. \nT'as interet à choisir plus dur la prochaine fois.");
+                number = aleatoire.Next(1, 51);
+                break;
+            case "3":
+                Console.WriteLine("Tu as choisi le niveau Normal. \nJe sais pas si je doit dire que tu es logique ou banal.");
+                number = aleatoire.Next(1, 101);
+                break;
+            case "4" :
+                Console.WriteLine("Tu as choisi le niveau Difficile. \n Aaah, t'as le gout du risque toi.");
+                number = aleatoire.Next(1, 501);
+                break;
+            case "5":
+                Console.WriteLine("Tu as choisi le niveau Extrême. \nWAOUH ! T'es audacieux, toi ! J'aime ça !");
+                number = aleatoire.Next(1, 751);
+                break;
+            case "6":
+                Console.WriteLine("Tu as chosi le niveau ES TU FOU ??. \nT'ES COMPLETEMENT CINGLÉ. Bon, faut assumé maintenant.");
+                number = aleatoire.Next(1, 1001);
+                break;
+            default:
+                Console.WriteLine($"Choisis un niveau proposer. \nFranchement, je suis très déçu de toi,{name} 😔");
+                return;
+        }
+           
+
+        int yours = Convert.ToInt32(Console.ReadLine());
+
+        int trye = 1;
+
+
+       
+        while (!(yours == number))
+        {
+            if (trye != 7)
+            {
+                if (yours < number)
+                {
+                    Console.WriteLine($"Le nombre mystère est plus grand que {yours}. Réessaie !");
+                    yours = Convert.ToInt32(Console.ReadLine());
+                    trye ++;
+                }
+                else if (yours > number)
+                {
+                    Console.WriteLine($"Le nombre mystère est plus petit que {yours}. Réessaie !");
+                    yours = Convert.ToInt32(Console.ReadLine());
+                    trye ++;
+                }
+            }
+            else
+            {
+                Console.WriteLine($"Tu as perdu. Petit noob va. Le nombre mystère était {number}.");
+                return;
+            }
+        }
+
+   
+        Console.WriteLine($"Bravo ! {number} était bien le nombre mystère !");
+        Console.WriteLine($"Tu a réussis en {trye} tentative.");
+    }
+}
